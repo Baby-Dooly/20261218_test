@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>한국어 문법 줄 긋기</title>
+  <title>가치의 한국어 문법 둥지</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,205 +12,198 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background-color: #f7f8fa;
-      color: #1f2937;
+      background-color: #1f2937;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 16px;
-      max-width: 760px;
+    .question-panel {
       width: 100%;
-    }
-
-    .stage-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .stage-rule {
-      font-size: 0.9rem;
-      color: #4b5563;
-      line-height: 1.4;
-    }
-
-    .status-message {
-      min-height: 26px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #1f2937;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .board {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) 120px minmax(0, 1fr);
-      align-items: stretch;
-      width: 100%;
-      max-width: 820px;
-    }
-
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .center-space {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
-
-    .line-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    .card {
+      max-width: 960px;
+      min-height: 54px;
       background-color: #ffffff;
       border: 2px solid #d1d5db;
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 76px;
-      font-size: 1.25rem;
-      font-weight: 600;
-      user-select: none;
-      touch-action: none;
-    }
-
-    .left-card {
-      justify-content: flex-start;
-      flex-wrap: wrap;
-      cursor: grab;
-    }
-
-    .left-card:active {
-      cursor: grabbing;
-    }
-
-    .right-card {
       justify-content: center;
-      font-size: 1.3rem;
+      gap: 10px;
+      font-size: 1.35rem;
       font-weight: 700;
-      text-align: center;
+      color: #1f2937;
     }
 
-    .emoji {
-      font-size: 2rem;
-      line-height: 1;
-      flex-shrink: 0;
+    .panel-placeholder {
+      color: #6b7280;
+      font-size: 1.05rem;
+      font-weight: 600;
     }
 
-    .context-text {
-      color: #374151;
-    }
-
-    .base-box {
-      font-weight: 800;
+    .panel-base {
       border: 2px solid #9ca3af;
       border-radius: 8px;
       padding: 2px 8px;
       background-color: #f9fafb;
+      font-weight: 800;
     }
 
-    .hint-badge {
-      font-size: 0.75rem;
+    .panel-badge {
+      font-size: 0.85rem;
       font-weight: 700;
       color: #1d4ed8;
       background-color: #dbeafe;
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 3px 10px;
+    }
+
+    .hint-btn {
       margin-left: auto;
-    }
-
-    .left-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .card-feedback {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #dc2626;
-      padding-left: 6px;
-    }
-
-    .check-btn {
-      margin-top: 22px;
-      padding: 12px 28px;
-      font-size: 1.15rem;
+      background-color: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 1rem;
       font-weight: 700;
-      color: #ffffff;
-      background-color: #2563eb;
-      border: none;
-      border-radius: 12px;
       cursor: pointer;
     }
 
-    .check-btn:hover {
-      background-color: #1d4ed8;
+    .hint-btn:hover {
+      background-color: #fde68a;
+    }
+
+    .panel-warning {
+      color: #dc2626;
+      font-weight: 800;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .result-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.72);
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .result-overlay.show {
+      display: flex;
+    }
+
+    .result-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 100%;
+      overflow-y: auto;
+      color: #1f2937;
+    }
+
+    .result-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .result-stats {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 14px;
+    }
+
+    .result-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-item {
+      background-color: #f3f4f6;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .result-trap {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: #dc2626;
+      font-weight: 700;
     }
 
     .screen {
       width: 100%;
-      max-width: 820px;
+      max-width: 960px;
       display: none;
       flex-direction: column;
       align-items: center;
+      gap: 12px;
     }
 
     .screen.active {
       display: flex;
     }
 
-    .main-title {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 20px;
+    .start-card,
+    .intro-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 680px;
+      color: #1f2937;
       text-align: center;
+    }
+
+    .start-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 18px;
     }
 
     .stage-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      width: 100%;
-      max-width: 600px;
+      gap: 10px;
     }
 
     .stage-btn {
-      background-color: #ffffff;
+      background-color: #f9fafb;
       border: 2px solid #d1d5db;
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 12px 14px;
       text-align: left;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #1f2937;
       cursor: pointer;
     }
 
     .stage-btn:hover:not(:disabled) {
-      border-color: #2563eb;
-      background-color: #eff6ff;
+      border-color: #16a34a;
+      background-color: #f0fdf4;
     }
 
     .stage-btn:disabled {
@@ -219,51 +212,98 @@
       cursor: not-allowed;
     }
 
-    .intro-box {
-      background-color: #ffffff;
-      border: 2px solid #d1d5db;
-      border-radius: 20px;
-      padding: 36px 24px;
-      text-align: center;
-      max-width: 560px;
-      width: 100%;
-      margin-top: 40px;
+    .intro-card {
+      position: relative;
+      background: linear-gradient(180deg, #fcf4e3 0%, #f5e6c8 100%);
+      border: 3px solid #7f4f24;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      color: #2b1d0e;
+    }
+
+    .intro-badge {
+      display: inline-block;
+      background-color: #eab04d;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     .intro-title {
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       font-weight: 800;
       margin-bottom: 14px;
-      color: #1f2937;
+      color: #2b1d0e;
     }
 
-    .intro-rule {
+    .intro-rule-box {
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 2px solid #e2c799;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-right: 88px;
+      text-align: left;
       font-size: 1.05rem;
-      color: #4b5563;
-      line-height: 1.5;
+      font-weight: 700;
+      color: #2b1d0e;
+      line-height: 1.6;
     }
 
-    .buttons {
+    .intro-rule-line + .intro-rule-line {
+      margin-top: 6px;
+    }
+
+    .intro-gachi {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      height: 88px;
+      width: auto;
+    }
+
+    .outro-row {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .outro-img {
+      height: 70px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .outro-bubble {
+      background-color: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #166534;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .result-actions {
+      display: flex;
       justify-content: center;
-      margin-top: 22px;
+      gap: 10px;
+      margin-top: 16px;
     }
 
-    .buttons .check-btn {
-      margin-top: 0;
-    }
-
-    .retry-btn,
-    .new-btn,
-    .next-stage-btn {
-      padding: 12px 24px;
-      font-size: 1.1rem;
+    .action-btn {
+      padding: 10px 22px;
+      font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
@@ -275,82 +315,12 @@
       background-color: #d97706;
     }
 
-    .new-btn {
-      background-color: #4b5563;
-    }
-
-    .new-btn:hover {
-      background-color: #374151;
-    }
-
-    .next-stage-btn {
+    .next-btn {
       background-color: #16a34a;
-      margin-top: 20px;
     }
 
-    .next-stage-btn:hover {
+    .next-btn:hover {
       background-color: #15803d;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .clear-box {
-      background-color: #ffffff;
-      border: 2px solid #22c55e;
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      max-width: 520px;
-      width: 100%;
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .mascot {
-      font-size: 4rem;
-      line-height: 1;
-      margin-bottom: 14px;
-    }
-
-    .clear-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #15803d;
-      margin-bottom: 12px;
-    }
-
-    @keyframes correctFlash {
-      0% {
-        stroke-width: 4;
-        opacity: 1;
-      }
-      50% {
-        stroke-width: 9;
-        opacity: 0.55;
-      }
-      100% {
-        stroke-width: 4;
-        opacity: 1;
-      }
-    }
-
-    .correct-line {
-      animation: correctFlash 0.45s ease-in-out;
-    }
-
-    .speech-bubble {
-      background-color: #f0fdf4;
-      border: 2px solid #86efac;
-      border-radius: 16px;
-      padding: 14px 20px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #166534;
-      line-height: 1.5;
     }
 
     @media (max-width: 640px) {
@@ -359,104 +329,89 @@
       }
     }
 
-    @media (max-width: 640px) {
-      body {
-        padding: 14px 8px;
-      }
+    .controls-hint {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      text-align: center;
+    }
 
-      .stage-title {
-        font-size: 1.15rem;
-      }
-
-      .stage-rule {
-        font-size: 0.8rem;
-      }
-
-      .board {
-        grid-template-columns: minmax(0, 1.3fr) 44px minmax(0, 1fr);
-      }
-
-      .card {
-        padding: 10px;
-        gap: 6px;
-        min-height: 64px;
-        font-size: 1rem;
-        border-radius: 12px;
-      }
-
-      .right-card {
-        font-size: 1.05rem;
-      }
-
-      .emoji {
-        font-size: 1.6rem;
-      }
-
-      .base-box {
-        padding: 1px 6px;
-      }
+    canvas {
+      width: 100%;
+      max-width: 960px;
+      max-height: calc(100vh - 24px);
+      aspect-ratio: 16 / 9;
+      background-color: #d8f3dc;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      display: block;
     }
   </style>
 </head>
 <body>
   <section id="start-screen" class="screen active">
-    <h1 class="main-title">이에요? 예요? 줄 긋기</h1>
-    <div id="stage-grid" class="stage-grid"></div>
+    <div class="start-card">
+      <h1 class="start-title">가치의 한국어 문법 둥지</h1>
+      <div id="stage-grid" class="stage-grid"></div>
+    </div>
   </section>
 
   <section id="intro-screen" class="screen">
-    <div class="intro-box">
+    <div class="intro-card">
+      <div class="intro-badge">오늘의 문법 정리</div>
       <h2 id="intro-title" class="intro-title"></h2>
-      <p id="intro-rule" class="intro-rule"></p>
+      <div id="intro-rule" class="intro-rule-box"></div>
+      <img src="gachi.png" alt="가치" class="intro-gachi" />
     </div>
   </section>
 
   <section id="game-screen" class="screen">
-    <header class="header">
-      <h1 id="stage-title" class="stage-title"></h1>
-      <p id="stage-rule" class="stage-rule"></p>
-    </header>
-
-    <div id="status-message" class="status-message"></div>
-
-    <main class="board">
-      <div id="left-column" class="column"></div>
-
-      <div class="center-space">
-        <svg id="line-svg" class="line-svg"></svg>
+    <div id="question-panel" class="question-panel">
+      <span class="panel-placeholder">나뭇가지 가까이 다가가 보세요!</span>
+      <button id="hint-btn" class="hint-btn" type="button">💡</button>
+    </div>
+    <div class="stage-wrap">
+      <canvas id="game" width="960" height="540"></canvas>
+      <div id="result-overlay" class="result-overlay">
+        <div class="result-card">
+          <h2 class="result-title">🎉 둥지 완성!</h2>
+          <div class="outro-row">
+            <img src="gachi.png" alt="가치" class="outro-img" />
+            <div id="result-outro" class="outro-bubble"></div>
+          </div>
+          <p id="result-stats" class="result-stats"></p>
+          <ul id="result-list" class="result-list"></ul>
+          <div class="result-actions">
+            <button id="retry-btn" class="action-btn retry-btn" type="button">다시 하기</button>
+            <button id="next-btn" class="action-btn next-btn" type="button">다음 단계</button>
+          </div>
+        </div>
       </div>
-
-      <div id="right-column" class="column"></div>
-    </main>
-
-    <div class="buttons">
-      <button id="check-btn" class="check-btn">채점하기</button>
-      <button id="retry-btn" class="retry-btn hidden">다시 하기</button>
-      <button id="new-btn" class="new-btn hidden">새 문제</button>
     </div>
-  </section>
-
-  <section id="clear-screen" class="screen">
-    <div class="clear-box">
-      <div class="mascot">🐥</div>
-      <h2 id="clear-title" class="clear-title hidden">🎉 모든 단계 완료!</h2>
-      <div id="clear-outro" class="speech-bubble"></div>
-      <button id="next-stage-btn" class="next-stage-btn">다음 단계</button>
-    </div>
+    <p class="controls-hint">← ↑ → ↓ 이동 · Space 줍기/놓기 · H 힌트</p>
   </section>
 
   <script src="stages.js"></script>
   <script>
-    function shuffle(array) {
-      const copy = [...array];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
+    const startScreen = document.getElementById("start-screen");
+    const introScreen = document.getElementById("intro-screen");
+    const gameScreen = document.getElementById("game-screen");
+    const stageGrid = document.getElementById("stage-grid");
+    const introTitle = document.getElementById("intro-title");
+    const introRule = document.getElementById("intro-rule");
 
-    const STORAGE_KEY = "korean_grammar_unlocked_stage";
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const questionPanel = document.getElementById("question-panel");
+    const resultOverlay = document.getElementById("result-overlay");
+    const resultOutro = document.getElementById("result-outro");
+    const resultStats = document.getElementById("result-stats");
+    const resultList = document.getElementById("result-list");
+    const retryBtn = document.getElementById("retry-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    const WIDTH = 960;
+    const HEIGHT = 540;
+    const STORAGE_KEY = "gachi_nest_unlocked_stage";
 
     function loadUnlockedStage() {
       try {
@@ -477,313 +432,790 @@
     let unlockedStage = loadUnlockedStage();
     let currentStageIndex = 0;
     let introTimer = null;
-
-    const startScreen = document.getElementById("start-screen");
-    const introScreen = document.getElementById("intro-screen");
-    const gameScreen = document.getElementById("game-screen");
-    const clearScreen = document.getElementById("clear-screen");
-    const stageGrid = document.getElementById("stage-grid");
-    const introTitle = document.getElementById("intro-title");
-    const introRule = document.getElementById("intro-rule");
-    const clearTitle = document.getElementById("clear-title");
-    const clearOutro = document.getElementById("clear-outro");
-    const nextStageBtn = document.getElementById("next-stage-btn");
-
-    const leftColumn = document.getElementById("left-column");
-    const rightColumn = document.getElementById("right-column");
-    const lineSvg = document.getElementById("line-svg");
-    const statusMessage = document.getElementById("status-message");
-    const checkBtn = document.getElementById("check-btn");
-    const retryBtn = document.getElementById("retry-btn");
-    const newBtn = document.getElementById("new-btn");
-
-    let selectedItems = [];
-    let rightCardTexts = [];
-    const leftCards = [];
-    const leftFeedbacks = [];
-    const rightCards = [];
-    const connections = [];
-    let activeDrag = null;
+    let stage = STAGES[0];
+    let branches = [];
+    let nests = [];
 
     function showScreen(target) {
-      [startScreen, introScreen, gameScreen, clearScreen].forEach((el) => {
+      [startScreen, introScreen, gameScreen].forEach((el) => {
         el.classList.toggle("active", el === target);
       });
     }
 
     function renderStartScreen() {
       stageGrid.innerHTML = "";
-      STAGES.forEach((stage, index) => {
+      STAGES.forEach((s, idx) => {
         const btn = document.createElement("button");
         btn.className = "stage-btn";
-        const isLocked = stage.id > unlockedStage;
+        const isLocked = s.id > unlockedStage;
         btn.disabled = isLocked;
-        btn.textContent = isLocked
-          ? `🔒 ${stage.id}단계. ${stage.title}`
-          : `${stage.id}단계. ${stage.title}`;
-        btn.addEventListener("click", () => startStage(index));
+        btn.textContent = isLocked ? `🔒 ${s.id}단계. ${s.title}` : `${s.id}단계. ${s.title}`;
+        btn.addEventListener("click", () => startStageWithIntro(idx));
         stageGrid.appendChild(btn);
       });
       showScreen(startScreen);
     }
 
-    function startStage(stageIndex) {
+    function startStageWithIntro(stageIndex) {
       currentStageIndex = stageIndex;
-      const stage = STAGES[currentStageIndex];
-
-      if (introTimer) {
-        clearTimeout(introTimer);
-      }
+      stage = STAGES[currentStageIndex];
+      if (introTimer) clearTimeout(introTimer);
 
       introTitle.textContent = `${stage.id}단계. ${stage.title}`;
-      introRule.textContent = stage.rule;
+      introRule.innerHTML = "";
+      stage.rule.split(" · ").forEach((part) => {
+        const line = document.createElement("div");
+        line.className = "intro-rule-line";
+        line.textContent = part;
+        introRule.appendChild(line);
+      });
       showScreen(introScreen);
 
       introTimer = setTimeout(() => {
-        setupRound();
+        initStagePlay();
         showScreen(gameScreen);
-        updateLines();
       }, 2000);
     }
 
-    function clearLinesOnly() {
-      connections.length = 0;
-      activeDrag = null;
-      lineSvg.innerHTML = "";
-      statusMessage.textContent = "";
-      leftFeedbacks.forEach((el) => {
-        el.textContent = "";
-      });
-      retryBtn.classList.add("hidden");
-      newBtn.classList.add("hidden");
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    function setupRound() {
-      const stage = STAGES[currentStageIndex];
-      document.getElementById("stage-title").textContent = `${stage.id}단계. ${stage.title}`;
-      document.getElementById("stage-rule").textContent = stage.rule;
+    const GRAMMAR_SUFFIXES = [
+      "은 적이 있어요", "ㄴ 적이 있어요", "은 적이 없어요", "ㄴ 적이 없어요",
+      "었으면 좋겠어요", "았으면 좋겠어요", "했으면 좋겠어요",
+      "고 싶어 해요", "지고 싶어요", "고 싶어요",
+      "을 수 있어요", "ㄹ 수 있어요", "수 있어요",
+      "을 수 없어요", "ㄹ 수 없어요", "수 없어요",
+      "아도 돼요?", "어도 돼요?", "아도 돼요", "어도 돼요",
+      "는 중이에요", "으려고 해요", "려고 해요",
+      "아 봤어요", "어 봤어요", "아 보세요", "어 보세요",
+      "아 주세요", "어 주세요", "해 주세요", "주세요",
+      "이셨어요", "으셨어요", "셨어요", "이었어요", "였어요", "았어요", "었어요",
+      "을 거예요", "ㄹ 거예요", "실 거예요", "일 거예요",
+      "이세요", "으세요", "세요", "이에요", "예요",
+      "습니다", "입니다", "ㅂ니다",
+      "아요", "어요", "해요", "는다", "은다", "어라", "아라", "자", "어?", "어요?", "요"
+    ];
 
-      clearLinesOnly();
-      leftColumn.innerHTML = "";
-      rightColumn.innerHTML = "";
-      leftCards.length = 0;
-      leftFeedbacks.length = 0;
-      rightCards.length = 0;
-
-      selectedItems = shuffle(stage.items).slice(0, 5);
-
-      selectedItems.forEach((item, index) => {
-        const itemWrap = document.createElement("div");
-        itemWrap.className = "left-item";
-
-        const card = document.createElement("div");
-        card.className = "card left-card";
-        card.dataset.index = index;
-
-        const emojiSpan = document.createElement("span");
-        emojiSpan.className = "emoji";
-        emojiSpan.textContent = item.e;
-
-        const contextSpan = document.createElement("span");
-        contextSpan.className = "context-text";
-        contextSpan.textContent = item.c;
-
-        const baseSpan = document.createElement("span");
-        baseSpan.className = "base-box";
-        baseSpan.textContent = item.b;
-
-        card.appendChild(emojiSpan);
-        card.appendChild(contextSpan);
-        card.appendChild(baseSpan);
-
-        if (item.t) {
-          const badge = document.createElement("span");
-          badge.className = "hint-badge";
-          badge.textContent = item.t;
-          card.appendChild(badge);
-        }
-
-        card.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          startDrag(index, e.clientX, e.clientY, e.pointerId);
-        });
-
-        const feedback = document.createElement("div");
-        feedback.className = "card-feedback";
-
-        itemWrap.appendChild(card);
-        itemWrap.appendChild(feedback);
-        leftColumn.appendChild(itemWrap);
-        leftCards.push(card);
-        leftFeedbacks.push(feedback);
-      });
-
-      const correctCards = selectedItems.map((item) => item.a);
-      const trapCards = shuffle(selectedItems.filter((item) => item.x !== null).map((item) => item.x)).slice(0, 2);
-      rightCardTexts = shuffle([...correctCards, ...trapCards]);
-
-      rightCardTexts.forEach((text, index) => {
-        const card = document.createElement("div");
-        card.className = "card right-card";
-        card.dataset.index = index;
-        card.textContent = text;
-        rightColumn.appendChild(card);
-        rightCards.push(card);
-      });
-    }
-
-    function createSvgLine() {
-      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      line.setAttribute("stroke", "#3b82f6");
-      line.setAttribute("stroke-width", "4");
-      line.setAttribute("stroke-linecap", "round");
-      lineSvg.appendChild(line);
-      return line;
-    }
-
-    function getEdgePoint(card, side, svgRect) {
-      const rect = card.getBoundingClientRect();
-      const x = (side === "right" ? rect.right : rect.left) - svgRect.left;
-      const y = rect.top + rect.height / 2 - svgRect.top;
-      return { x, y };
-    }
-
-    function removeConnectionBy(key, value) {
-      for (let i = connections.length - 1; i >= 0; i--) {
-        if (connections[i][key] === value) {
-          connections[i].lineEl.remove();
-          connections.splice(i, 1);
+    function getTargetText(item) {
+      if (item.s !== undefined) return item.s;
+      const { a, b } = item;
+      if (a.startsWith(b)) {
+        const rest = a.slice(b.length).trim();
+        if (rest) return rest;
+      }
+      if (b.endsWith("다")) {
+        const stem = b.slice(0, -1);
+        if (stem && a.startsWith(stem)) {
+          const rest = a.slice(stem.length).trim();
+          return rest || "다";
         }
       }
-    }
-
-    function updateLines() {
-      const svgRect = lineSvg.getBoundingClientRect();
-      connections.forEach(({ leftIndex, rightIndex, lineEl }) => {
-        const start = getEdgePoint(leftCards[leftIndex], "right", svgRect);
-        const end = getEdgePoint(rightCards[rightIndex], "left", svgRect);
-        lineEl.setAttribute("x1", start.x);
-        lineEl.setAttribute("y1", start.y);
-        lineEl.setAttribute("x2", end.x);
-        lineEl.setAttribute("y2", end.y);
-      });
-    }
-
-    function startDrag(leftIndex, clientX, clientY, pointerId) {
-      if (activeDrag) {
-        activeDrag.lineEl.remove();
-        activeDrag = null;
+      for (const suffix of GRAMMAR_SUFFIXES) {
+        if (a.endsWith(suffix)) {
+          return suffix;
+        }
       }
-
-      removeConnectionBy("leftIndex", leftIndex);
-      leftFeedbacks[leftIndex].textContent = "";
-      updateLines();
-
-      const svgRect = lineSvg.getBoundingClientRect();
-      const start = getEdgePoint(leftCards[leftIndex], "right", svgRect);
-      const lineEl = createSvgLine();
-
-      lineEl.setAttribute("x1", start.x);
-      lineEl.setAttribute("y1", start.y);
-      lineEl.setAttribute("x2", clientX - svgRect.left);
-      lineEl.setAttribute("y2", clientY - svgRect.top);
-
-      activeDrag = { leftIndex, lineEl, pointerId };
+      return a;
     }
 
-    function moveDrag(e) {
-      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
-      const svgRect = lineSvg.getBoundingClientRect();
-      activeDrag.lineEl.setAttribute("x2", e.clientX - svgRect.left);
-      activeDrag.lineEl.setAttribute("y2", e.clientY - svgRect.top);
-    }
-
-    function endDrag(e) {
-      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
-      const { leftIndex, lineEl } = activeDrag;
-      activeDrag = null;
-
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      const rightCard = target ? target.closest(".right-card") : null;
-
-      if (!rightCard) {
-        lineEl.remove();
-        return;
+    function pickStageItems(stageItems, count) {
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const picked = shuffle(stageItems).slice(0, count);
+        const uniqueTargets = new Set(picked.map(getTargetText));
+        if (uniqueTargets.size >= 2) {
+          return picked;
+        }
       }
-
-      const rightIndex = Number(rightCard.dataset.index);
-      removeConnectionBy("rightIndex", rightIndex);
-
-      connections.push({ leftIndex, rightIndex, lineEl });
-      updateLines();
+      return shuffle(stageItems).slice(0, count);
     }
 
-    window.addEventListener("pointermove", moveDrag);
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
-    window.addEventListener("resize", updateLines);
+    let lastNearestId = -2;
+    let carriedBranch = null;
+    let wrongCount = 0;
+    let hintCount = 0;
+    let warningTimer = 0;
+    let isCleared = false;
 
-    checkBtn.addEventListener("click", () => {
-      if (connections.length < selectedItems.length) {
-        statusMessage.textContent = "모든 카드를 연결해 주세요";
-        return;
-      }
+    function initStagePlay() {
+      stage = STAGES[currentStageIndex];
+      const pickedItems = pickStageItems(stage.items, 5);
 
-      let correctCount = 0;
-      leftFeedbacks.forEach((el) => {
-        el.textContent = "";
-      });
-
-      connections.forEach((conn) => {
-        const item = selectedItems[conn.leftIndex];
-        const selectedText = rightCardTexts[conn.rightIndex];
-
-        if (selectedText === item.a) {
-          correctCount++;
-          conn.lineEl.setAttribute("stroke", "#22c55e");
-          conn.lineEl.classList.add("correct-line");
-        } else {
-          conn.lineEl.setAttribute("stroke", "#ef4444");
-          conn.lineEl.classList.remove("correct-line");
-          let message = `정답: ${item.c} ${item.a}`;
-          if (item.x !== null && selectedText === item.x) {
-            message += " · 함정 카드예요!";
+      branches = [];
+      pickedItems.forEach((item) => {
+        let bx = 120;
+        let by = 100;
+        for (let t = 0; t < 100; t++) {
+          const cx = 100 + Math.random() * 440;
+          const cy = 75 + Math.random() * 350;
+          const overlaps = branches.some(
+            (b) => Math.abs(b.x - cx) < 145 && Math.abs(b.y - cy) < 75
+          );
+          if (!overlaps) {
+            bx = cx;
+            by = cy;
+            break;
           }
-          leftFeedbacks[conn.leftIndex].textContent = message;
         }
+        branches.push({
+          x: bx,
+          y: by,
+          homeX: bx,
+          homeY: by,
+          placed: false,
+          returning: false,
+          hadWrong: false,
+          item
+        });
       });
 
-      updateLines();
-      statusMessage.textContent = `${selectedItems.length}개 중 ${correctCount}개 정답`;
+      const uniqueTargets = [...new Set(pickedItems.map(getTargetText))];
+      nests = uniqueTargets.map((label, index) => {
+        const spacing = HEIGHT / (uniqueTargets.length + 1);
+        return {
+          x: 790,
+          y: spacing * (index + 1) + 12,
+          label,
+          placedCount: 0,
+          sparkleTimer: 0
+        };
+      });
 
-      if (correctCount === selectedItems.length) {
-        const stage = STAGES[currentStageIndex];
-        if (currentStageIndex + 2 <= STAGES.length && unlockedStage < currentStageIndex + 2) {
-          unlockedStage = currentStageIndex + 2;
-          saveUnlockedStage(unlockedStage);
-        }
-        clearOutro.textContent = stage.outro;
-        const isAllCleared = currentStageIndex === STAGES.length - 1;
-        clearTitle.classList.toggle("hidden", !isAllCleared);
-        nextStageBtn.textContent = isAllCleared ? "처음으로" : "다음 단계";
-        showScreen(clearScreen);
-      } else {
-        retryBtn.classList.remove("hidden");
-        newBtn.classList.remove("hidden");
+      player.x = WIDTH / 2;
+      player.y = HEIGHT - 70;
+      player.facing = 1;
+      player.walkTime = 0;
+      player.isMoving = false;
+      player.shakeTimer = 0;
+      player.hintText = "";
+      player.hintTimer = 0;
+
+      lastNearestId = -2;
+      carriedBranch = null;
+      wrongCount = 0;
+      hintCount = 0;
+      warningTimer = 0;
+      isCleared = false;
+      resultOverlay.classList.remove("show");
+      updateQuestionPanel();
+    }
+
+    const grassTufts = [
+      { x: 110, y: 120, s: 1 },
+      { x: 240, y: 420, s: 0.9 },
+      { x: 350, y: 180, s: 1.1 },
+      { x: 490, y: 310, s: 0.85 },
+      { x: 640, y: 140, s: 1 },
+      { x: 760, y: 390, s: 1.15 },
+      { x: 850, y: 220, s: 0.95 },
+      { x: 160, y: 300, s: 0.8 },
+      { x: 580, y: 460, s: 1 }
+    ];
+
+    const gachiImg = new Image();
+    let gachiLoaded = false;
+    gachiImg.onload = () => {
+      gachiLoaded = true;
+    };
+    gachiImg.src = "gachi.png";
+
+    const player = {
+      x: WIDTH / 2,
+      y: HEIGHT - 70,
+      height: 90,
+      speed: 250,
+      facing: 1,
+      walkTime: 0,
+      isMoving: false,
+      shakeTimer: 0,
+      hintText: "",
+      hintTimer: 0
+    };
+
+    const keys = {
+      ArrowUp: false,
+      ArrowDown: false,
+      ArrowLeft: false,
+      ArrowRight: false
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+        e.preventDefault();
+      }
+      if (isCleared) return;
+      if (e.key === " " && !e.repeat) {
+        handleSpaceAction();
+      }
+      if ((e.key === "h" || e.key === "H") && !e.repeat) {
+        showHint();
+      }
+      if (e.key in keys) {
+        keys[e.key] = true;
       }
     });
 
-    retryBtn.addEventListener("click", clearLinesOnly);
-    newBtn.addEventListener("click", setupRound);
-    nextStageBtn.addEventListener("click", () => {
+    questionPanel.addEventListener("click", (e) => {
+      if (e.target.closest("#hint-btn")) {
+        showHint();
+      }
+    });
+
+    function getTargetBranchForHint() {
+      if (carriedBranch) return carriedBranch;
+      let nearest = null;
+      let minDist = 60;
+      branches.forEach((b) => {
+        if (b.placed || b.returning) return;
+        const d = Math.hypot(player.x - b.x, player.y - b.y);
+        if (d <= minDist) {
+          minDist = d;
+          nearest = b;
+        }
+      });
+      return nearest;
+    }
+
+    function showHint() {
+      if (isCleared) return;
+      const targetBranch = getTargetBranchForHint();
+      if (!targetBranch) return;
+      const item = targetBranch.item;
+      const hint = item.h || (item.t ? `${item.t} · ${stage.rule}` : stage.rule);
+      player.hintText = hint;
+      player.hintTimer = 3;
+      hintCount++;
+    }
+
+    function handleSpaceAction() {
+      if (!carriedBranch) {
+        let nearest = null;
+        let minDist = 60;
+        branches.forEach((b) => {
+          if (b.placed || b.returning) return;
+          const d = Math.hypot(player.x - b.x, player.y - b.y);
+          if (d <= minDist) {
+            minDist = d;
+            nearest = b;
+          }
+        });
+        if (nearest) {
+          carriedBranch = nearest;
+          lastNearestId = -2;
+        }
+        return;
+      }
+
+      let nearestNest = null;
+      let minNestDist = 70;
+      nests.forEach((n) => {
+        const d = Math.hypot(player.x - n.x, player.y - n.y);
+        if (d <= minNestDist) {
+          minNestDist = d;
+          nearestNest = n;
+        }
+      });
+
+      if (nearestNest) {
+        const branchTarget = getTargetText(carriedBranch.item);
+        if (branchTarget === nearestNest.label) {
+          carriedBranch.placed = true;
+          carriedBranch.x = nearestNest.x;
+          carriedBranch.y = nearestNest.y + 8 - nearestNest.placedCount * 5;
+          nearestNest.placedCount++;
+          nearestNest.sparkleTimer = 0.5;
+          carriedBranch = null;
+          lastNearestId = -2;
+
+          if (branches.every((b) => b.placed)) {
+            showResultScreen();
+          }
+        } else {
+          carriedBranch.hadWrong = true;
+          carriedBranch.returning = true;
+          carriedBranch = null;
+          wrongCount++;
+          player.shakeTimer = 0.3;
+          warningTimer = 1.4;
+          lastNearestId = -2;
+        }
+      } else {
+        carriedBranch.x = Math.max(60, Math.min(WIDTH - 60, player.x + player.facing * 42));
+        carriedBranch.y = Math.max(40, Math.min(HEIGHT - 25, player.y + 20));
+        carriedBranch = null;
+        lastNearestId = -2;
+      }
+    }
+
+    function showResultScreen() {
+      isCleared = true;
+      if (currentStageIndex + 2 <= STAGES.length && unlockedStage < currentStageIndex + 2) {
+        unlockedStage = currentStageIndex + 2;
+        saveUnlockedStage(unlockedStage);
+      }
+
+      resultOutro.textContent = stage.outro;
+      resultStats.textContent = `틀린 횟수: ${wrongCount}회 · 사용한 힌트: ${hintCount}개`;
+      resultList.innerHTML = "";
+      branches.forEach(({ item, hadWrong }) => {
+        const li = document.createElement("li");
+        li.className = "result-item";
+        li.textContent = `${item.e} ${item.c} ${item.a}`;
+
+        if (hadWrong && item.x) {
+          const trapDiv = document.createElement("div");
+          trapDiv.className = "result-trap";
+          trapDiv.textContent = `${item.x} ✗ → ${item.a} ○`;
+          li.appendChild(trapDiv);
+        }
+
+        resultList.appendChild(li);
+      });
+
+      nextBtn.textContent = currentStageIndex + 1 < STAGES.length ? "다음 단계" : "처음으로";
+      resultOverlay.classList.add("show");
+    }
+
+    retryBtn.addEventListener("click", initStagePlay);
+    nextBtn.addEventListener("click", () => {
       if (currentStageIndex + 1 < STAGES.length) {
-        startStage(currentStageIndex + 1);
+        startStageWithIntro(currentStageIndex + 1);
       } else {
         renderStartScreen();
       }
     });
 
+    window.addEventListener("keyup", (e) => {
+      if (e.key in keys) {
+        keys[e.key] = false;
+      }
+    });
+
+    function getPlayerWidth() {
+      if (!gachiLoaded || !gachiImg.naturalHeight) return 70;
+      return player.height * (gachiImg.naturalWidth / gachiImg.naturalHeight);
+    }
+
+    function update(dt) {
+      let dx = 0;
+      let dy = 0;
+      if (keys.ArrowLeft) dx -= 1;
+      if (keys.ArrowRight) dx += 1;
+      if (keys.ArrowUp) dy -= 1;
+      if (keys.ArrowDown) dy += 1;
+
+      player.isMoving = dx !== 0 || dy !== 0;
+
+      if (player.isMoving) {
+        const len = Math.hypot(dx, dy);
+        dx /= len;
+        dy /= len;
+
+        if (dx < 0) player.facing = -1;
+        else if (dx > 0) player.facing = 1;
+
+        player.x += dx * player.speed * dt;
+        player.y += dy * player.speed * dt;
+        player.walkTime += dt;
+      } else {
+        player.walkTime = 0;
+      }
+
+      const halfW = getPlayerWidth() / 2;
+      const halfH = player.height / 2;
+      player.x = Math.max(halfW, Math.min(WIDTH - halfW, player.x));
+      player.y = Math.max(halfH, Math.min(HEIGHT - halfH, player.y));
+
+      if (player.shakeTimer > 0) player.shakeTimer = Math.max(0, player.shakeTimer - dt);
+      if (player.hintTimer > 0) player.hintTimer = Math.max(0, player.hintTimer - dt);
+      if (warningTimer > 0) {
+        warningTimer = Math.max(0, warningTimer - dt);
+        if (warningTimer === 0) lastNearestId = -2;
+      }
+
+      nests.forEach((n) => {
+        if (n.sparkleTimer > 0) {
+          n.sparkleTimer = Math.max(0, n.sparkleTimer - dt);
+        }
+      });
+
+      branches.forEach((b) => {
+        if (!b.returning) return;
+        const dx = b.homeX - b.x;
+        const dy = b.homeY - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 10) {
+          b.x = b.homeX;
+          b.y = b.homeY;
+          b.returning = false;
+        } else {
+          const move = Math.min(dist, 900 * dt);
+          b.x += (dx / dist) * move;
+          b.y += (dy / dist) * move;
+        }
+      });
+
+      if (carriedBranch) {
+        const bounceY = player.isMoving ? -Math.abs(Math.sin(player.walkTime * 14)) * 6 : 0;
+        carriedBranch.x = player.x + player.facing * 42;
+        carriedBranch.y = player.y - 4 + bounceY;
+      }
+
+      updateQuestionPanel();
+    }
+
+    function updateQuestionPanel() {
+      if (warningTimer > 0) {
+        if (lastNearestId !== "warning") {
+          lastNearestId = "warning";
+          questionPanel.innerHTML = `<span class="panel-warning">다시 생각해 보세요!</span><button id="hint-btn" class="hint-btn" type="button">💡</button>`;
+        }
+        return;
+      }
+
+      let targetItem = carriedBranch ? carriedBranch.item : null;
+      let activeKey = carriedBranch ? "carried" : -1;
+
+      if (!targetItem) {
+        let nearestIndex = -1;
+        let minDist = 60;
+
+        branches.forEach((b, idx) => {
+          if (b.placed || b.returning) return;
+          const d = Math.hypot(player.x - b.x, player.y - b.y);
+          if (d <= minDist) {
+            minDist = d;
+            nearestIndex = idx;
+          }
+        });
+
+        if (nearestIndex !== -1) {
+          targetItem = branches[nearestIndex].item;
+          activeKey = nearestIndex;
+        }
+      }
+
+      if (activeKey === lastNearestId) return;
+      lastNearestId = activeKey;
+
+      if (!targetItem) {
+        questionPanel.innerHTML = `<span class="panel-placeholder">나뭇가지 가까이 다가가 보세요!</span><button id="hint-btn" class="hint-btn" type="button">💡</button>`;
+        return;
+      }
+
+      const item = targetItem;
+      questionPanel.innerHTML = "";
+
+      const emojiSpan = document.createElement("span");
+      emojiSpan.textContent = item.e;
+
+      const contextSpan = document.createElement("span");
+      contextSpan.textContent = item.c;
+
+      const baseSpan = document.createElement("span");
+      baseSpan.className = "panel-base";
+      baseSpan.textContent = item.b;
+
+      const blankSpan = document.createElement("span");
+      blankSpan.textContent = "___";
+
+      questionPanel.appendChild(emojiSpan);
+      questionPanel.appendChild(contextSpan);
+      questionPanel.appendChild(baseSpan);
+      questionPanel.appendChild(blankSpan);
+
+      if (item.t) {
+        const badge = document.createElement("span");
+        badge.className = "panel-badge";
+        badge.textContent = item.t;
+        questionPanel.appendChild(badge);
+      }
+
+      const hintBtn = document.createElement("button");
+      hintBtn.id = "hint-btn";
+      hintBtn.className = "hint-btn";
+      hintBtn.type = "button";
+      hintBtn.textContent = "💡";
+      questionPanel.appendChild(hintBtn);
+    }
+
+    function drawBackground() {
+      ctx.fillStyle = "#d8f3dc";
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      ctx.strokeStyle = "#74c69d";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+
+      grassTufts.forEach(({ x, y, s }) => {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - 7 * s, y - 13 * s);
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y - 16 * s);
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 7 * s, y - 13 * s);
+        ctx.stroke();
+      });
+    }
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawBranches() {
+      branches.forEach((b) => {
+        if (b === carriedBranch) return;
+        drawSingleBranch(b);
+      });
+    }
+
+    function drawSingleBranch({ x, y, item }) {
+      ctx.save();
+
+      // 그림자
+      ctx.strokeStyle = "rgba(92, 58, 27, 0.16)";
+      ctx.lineWidth = 14;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x - 54, y + 6);
+      ctx.quadraticCurveTo(x, y + 14, x + 54, y + 4);
+      ctx.stroke();
+
+      // 작은 잔가지들
+      ctx.strokeStyle = "#8b5a2b";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x - 30, y + 1);
+      ctx.quadraticCurveTo(x - 42, y - 10, x - 52, y - 14);
+      ctx.moveTo(x + 28, y + 1);
+      ctx.quadraticCurveTo(x + 42, y - 9, x + 52, y - 15);
+      ctx.moveTo(x + 12, y + 5);
+      ctx.quadraticCurveTo(x + 22, y + 14, x + 32, y + 15);
+      ctx.stroke();
+
+      // 작은 잎과 꽃봉오리
+      ctx.fillStyle = "#e2b872";
+      ctx.beginPath();
+      ctx.ellipse(x - 54, y - 15, 6, 3, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(x + 54, y - 16, 6, 3, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(x + 34, y + 16, 5.5, 2.8, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#f3d5a5";
+      ctx.beginPath();
+      ctx.arc(x - 46, y - 16, 2.5, 0, Math.PI * 2);
+      ctx.arc(x + 46, y - 16, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 메인 나뭇가지 (완만한 곡선)
+      ctx.strokeStyle = "#6f4518";
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(x - 56, y);
+      ctx.quadraticCurveTo(x, y + 10, x + 56, y - 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#a47148";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(x - 56, y);
+      ctx.quadraticCurveTo(x, y + 10, x + 56, y - 2);
+      ctx.stroke();
+
+      // 밝은 나뭇결 하이라이트
+      ctx.strokeStyle = "#c89b72";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x - 44, y - 1);
+      ctx.quadraticCurveTo(x, y + 7, x + 44, y - 3);
+      ctx.stroke();
+
+      ctx.font = "26px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.e, x - 26, y - 22);
+
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillStyle = "#1f2937";
+      ctx.fillText(item.b, x + 18, y - 20);
+      ctx.restore();
+    }
+
+    function drawNests() {
+      nests.forEach(({ x, y, label, sparkleTimer }) => {
+        ctx.save();
+
+        // 바닥 그림자
+        ctx.fillStyle = "rgba(92, 58, 27, 0.16)";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 26, 66, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 나무 팻말 기둥 및 판 (둥지 뒤쪽)
+        ctx.fillStyle = "#6f4518";
+        ctx.fillRect(x - 4, y - 26, 8, 24);
+
+        ctx.font = "bold 20px sans-serif";
+        const textWidth = Math.max(88, ctx.measureText(label).width + 24);
+        ctx.fillStyle = "#edd5b4";
+        drawRoundedRect(x - textWidth / 2, y - 56, textWidth, 34, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#7f4f24";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#2b1d0e";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, x, y - 39);
+
+        // 둥지 바깥쪽 굵은 틀
+        ctx.fillStyle = "#9c6644";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 10, 64, 25, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 둥지 안쪽 오목한 음영
+        ctx.fillStyle = "#6f4518";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 6, 46, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#8a5a36";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 8, 38, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 얽힌 나뭇가지와 마른 풀 곡선들
+        const twigColors = ["#7f4f24", "#b08968", "#ddb892", "#5c3a1b", "#e6ccb2"];
+        for (let i = 0; i < 14; i++) {
+          const angle = (i / 14) * Math.PI * 2;
+          const rx = 56 + (i % 3) * 4;
+          const ry = 21 + (i % 2) * 3;
+          ctx.strokeStyle = twigColors[i % twigColors.length];
+          ctx.lineWidth = i % 3 === 0 ? 3 : 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.ellipse(x, y + 10, rx, ry, (i % 3 - 1) * 0.12, angle, angle + 1.35);
+          ctx.stroke();
+        }
+
+        // 삐져나온 작은 나뭇가지와 잎
+        ctx.strokeStyle = "#8b5a2b";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x - 54, y + 4);
+        ctx.lineTo(x - 72, y - 8);
+        ctx.moveTo(x + 54, y + 2);
+        ctx.lineTo(x + 71, y - 10);
+        ctx.stroke();
+
+        ctx.fillStyle = "#d4a373";
+        ctx.beginPath();
+        ctx.ellipse(x - 62, y + 18, 8, 4, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(x + 61, y - 2, 7, 3.5, 0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (sparkleTimer > 0) {
+          ctx.font = "22px sans-serif";
+          ctx.fillText("✨", x + textWidth / 2 + 10, y - 44);
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function drawPlayer() {
+      const w = getPlayerWidth();
+      const h = player.height;
+      const bounceY = player.isMoving ? -Math.abs(Math.sin(player.walkTime * 14)) * 6 : 0;
+      const shakeX = player.shakeTimer > 0 ? Math.sin(player.shakeTimer * 60) * 8 : 0;
+
+      ctx.save();
+      ctx.translate(player.x + shakeX, player.y + bounceY);
+      ctx.scale(player.facing, 1);
+
+      ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
+      ctx.beginPath();
+      ctx.ellipse(0, h / 2 - bounceY - 2, w * 0.34, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (gachiLoaded) {
+        ctx.drawImage(gachiImg, -w / 2, -h / 2, w, h);
+      }
+      ctx.restore();
+
+      if (player.hintTimer > 0 && player.hintText) {
+        ctx.save();
+        ctx.font = "bold 14px sans-serif";
+        const paddingX = 14;
+        const bw = Math.min(420, Math.max(120, ctx.measureText(player.hintText).width + paddingX * 2));
+        const bh = 34;
+        const bx = Math.max(10, Math.min(WIDTH - bw - 10, player.x - bw / 2));
+        const by = Math.max(8, player.y - h / 2 - bh - 12);
+
+        ctx.fillStyle = "#ffffff";
+        drawRoundedRect(bx, by, bw, bh, 12);
+        ctx.fill();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#1f2937";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(player.hintText, bx + bw / 2, by + bh / 2, bw - 16);
+        ctx.restore();
+      }
+    }
+
+    let lastTime = 0;
+    function loop(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+      lastTime = timestamp;
+
+      if (gameScreen.classList.contains("active")) {
+        if (!isCleared) {
+          update(dt);
+        }
+        drawBackground();
+        drawNests();
+        drawBranches();
+        drawPlayer();
+        if (carriedBranch) {
+          drawSingleBranch(carriedBranch);
+        }
+      }
+
+      requestAnimationFrame(loop);
+    }
+
     renderStartScreen();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
